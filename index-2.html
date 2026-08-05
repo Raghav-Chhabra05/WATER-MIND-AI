@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaterMind AI | Smart Water Purification & Real-Time Monitoring</title>
+    <style>
+        /* --- CSS VARIABLES & DARK SUBTLE THEME --- */
+        :root {
+            --bg-main: #0a0d14;
+            --bg-card: #111622;
+            --bg-card-hover: #182030;
+            --accent-blue: #0ea5e9;
+            --accent-cyan: #06b6d4;
+            --accent-glow: rgba(14, 165, 233, 0.25);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --border-color: #1e293b;
+            --radius-lg: 16px;
+            --radius-md: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION BAR --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 13, 20, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+            color: #fff;
+            padding: 0.6rem 1.4rem;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px var(--accent-glow);
+            transition: var(--transition);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(6, 182, 212, 0.4);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 9rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 60%);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(14, 165, 233, 0.1);
+            border: 1px solid rgba(14, 165, 233, 0.3);
+            border-radius: 50px;
+            color: var(--accent-cyan);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(180deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            max-width: 680px;
+            margin: 0 auto 2.5rem;
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+        }
+
+        /* --- PRODUCTS & BUYING OPTIONS --- */
+        .products-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image-container {
+            width: 100%;
+            height: 280px;
+            background: #07090e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .product-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image-container img {
+            transform: scale(1.03);
+        }
+
+        .product-info {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .product-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1.2rem;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .product-features li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            color: var(--accent-cyan);
+            font-weight: bold;
+        }
+
+        /* --- 7-LAYER FILTRATION SECTION --- */
+        .tech-section {
+            background: #0d111a;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 5rem 2rem;
+        }
+
+        .tech-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .layer-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .layer-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .layer-num {
+            background: rgba(14, 165, 233, 0.15);
+            color: var(--accent-cyan);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* --- FOUNDERS SECTION --- */
+        .team-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            border-color: rgba(14, 165, 233, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .team-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-cyan);
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+
+        .team-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+        }
+
+        .team-role {
+            color: var(--accent-cyan);
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .team-bio {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #06080d;
+            border-top: 1px solid var(--border-color);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* --- CHECKOUT MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: #fff;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+                WaterMind <span>AI</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#models">Models</a></li>
+                <li><a href="#technology">Technology</a></li>
+                <li><a href="#founders">Founders</a></li>
+            </ul>
+            <a href="#models" class="btn-primary">Buy Now</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="badge">Next-Gen Water Intelligence</div>
+        <h1>Pure Water, Powered by Artificial Intelligence</h1>
+        <p>Bridging physical 7-layer media filtration with embedded micro-sensor AI monitoring for domestic and community water security.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="#models" class="btn-primary" style="padding: 0.8rem 2rem; font-size: 1rem;">Explore Models</a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS / BUYING OPTIONS -->
+    <section class="products-section" id="models">
+        <div class="section-title">
+            <h2>Hardware Systems</h2>
+            <p>Select the solution tailored for your home or community deployment</p>
+        </div>
+
+        <div class="product-grid">
+            <!-- 4TH IMAGE: RIVER MOUNTED UNIT -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gemini_Generated_Image_uhuo4duhuo4duhuo.png" alt="Bridge-Mounted River Unit">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Community / Off-Grid</div>
+                    <h3 class="product-title">Bridge-Mounted River Unit</h3>
+                    <div class="product-price">₹24,999</div>
+                    <ul class="product-features">
+                        <li>10W Solar Panel + 12V LiFePO4 Battery</li>
+                        <li>Dual-Core ESP32 IoT Cloud Dashboard</li>
+                        <li>Dual TDS + Optical Turbidity Sensing Suite</li>
+                        <li>Integrated 12V High-Pressure Diaphragm Pump</li>
+                        <li>Designed for rural schools & disaster relief</li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('Bridge-Mounted River Unit', '₹24,999')">Buy Community Unit</button>
+                </div>
+            </div>
+
+            <!-- 3RD IMAGE: FAUCET MOUNTED UNIT -->
+            <div class="product-card">
+                <div class="product-image-container">
+                    <img src="Gemini_Generated_Image_su203ssu203ssu20.png" alt="Faucet-Mounted AI Unit">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Domestic / Household</div>
+                    <h3 class="product-title">Faucet-Mounted AI Unit</h3>
+                    <div class="product-price">₹2,999</div>
+                    <ul class="product-features">
+                        <li>Point-of-use tap mounting system</li>
+                        <li>3.7V Li-ion Battery with USB-C Charging</li>
+                        <li>Single Outlet TDS Sensing Probe</li>
+                        <li>Real-time OLED Status Display</li>
+                        <li>Automated filter life notifications</li>
+                    </ul>
+                    <button class="btn-primary" onclick="openModal('Faucet-Mounted AI Unit', '₹2,999')">Buy Home Unit</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7-LAYER FILTRATION TECH -->
+    <section class="tech-section" id="technology">
+        <div class="tech-container">
+            <div class="section-title">
+                <h2>7-Layer Physical Filtration</h2>
+                <p>Sequential multi-stage physical purification stack</p>
+            </div>
+            <div class="layer-list">
+                <div class="layer-item">
+                    <div class="layer-num">1</div>
+                    <div>
+                        <strong style="color: #fff;">Activated Carbon</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Adsorbs chlorine, VOCs, pesticides, and foul odors.</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">2</div>
+                    <div>
+                        <strong style="color: #fff;">Zeolite Granules</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Ion-exchange matrix targeting heavy metals (Lead, Mercury).</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">3</div>
+                    <div>
+                        <strong style="color: #fff;">Coarse Gravel</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Traps large suspended solids and stabilizes water flow.</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">4</div>
+                    <div>
+                        <strong style="color: #fff;">Fine Silica Sand</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Filters micro-particles, silt, and fine clay turbidity.</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">5</div>
+                    <div>
+                        <strong style="color: #fff;">Wet Scrubber (Sponge)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Traps biofilm, organic algae matrices, and surface foam.</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">6</div>
+                    <div>
+                        <strong style="color: #fff;">Dry Scrubber (Mesh)</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">High-surface-area synthetic barrier for particulate fibers.</p>
+                    </div>
+                </div>
+                <div class="layer-item">
+                    <div class="layer-num">7</div>
+                    <div>
+                        <strong style="color: #fff;">Muslin Cloth</strong>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary);">Ultra-fine micro-barrier ensuring crystal-clear output water.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUNDERS SECTION -->
+    <section class="team-section" id="founders">
+        <div class="section-title">
+            <h2>Leadership Team</h2>
+            <p>The visionaries behind WaterMind AI</p>
+        </div>
+        <div class="team-grid">
+            <!-- 2ND IMAGE: RAGHAV CHHABRA -->
+            <div class="team-card">
+                <img src="WhatsApp_Image_2026-08-04_at_14_45_45.jpeg" alt="Raghav Chhabra - Founder" class="team-avatar">
+                <div class="team-name">Raghav Chhabra</div>
+                <div class="team-role">Founder</div>
+                <div class="team-bio">Leading system architecture, AI integration, and core hardware development for smart water infrastructure.</div>
+            </div>
+
+            <!-- 1ST IMAGE: VANSH SALUJA -->
+            <div class="team-card">
+                <img src="WhatsApp_Image_2026-08-04_at_14_48_00.jpeg" alt="Vansh Saluja - Co-Founder" class="team-avatar">
+                <div class="team-name">Vansh Saluja</div>
+                <div class="team-role">Co-Founder</div>
+                <div class="team-bio">Heading operations, physical media stack design, and deployment partnerships across target regions.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 WaterMind AI. All rights reserved. | Founded by Raghav Chhabra & Vansh Saluja</p>
+    </footer>
+
+    <!-- CHECKOUT MODAL -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h3 class="modal-title" id="modalProductTitle">Complete Order</h3>
+            <p style="color: var(--accent-cyan); font-weight: 700; margin-bottom: 1.5rem;" id="modalProductPrice"></p>
+            <form onsubmit="handleOrder(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" required placeholder="name@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Shipping Address</label>
+                    <input type="text" required placeholder="City, State, Pincode">
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; padding: 0.8rem;">Confirm & Reserve Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function openModal(title, price) {
+            document.getElementById('modalProductTitle').innerText = title;
+            document.getElementById('modalProductPrice').innerText = price;
+            document.getElementById('orderModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        function handleOrder(e) {
+            e.preventDefault();
+            alert('Thank you for your order! The WaterMind AI team will contact you shortly with confirmation and shipping details.');
+            closeModal();
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('orderModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
